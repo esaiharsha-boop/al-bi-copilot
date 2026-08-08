@@ -1,0 +1,72 @@
+================================================================================
+           AI BI COPILOT — VS CODE RUN & SETUP INSTRUCTIONS
+================================================================================
+
+PREREQUISITES:
+- Visual Studio Code (VS Code) installed
+- Python 3.10+ installed
+- Node.js 18+ & npm installed
+- Git installed
+
+--------------------------------------------------------------------------------
+METHOD 1: RUNNING LOCALLY IN VS CODE (RECOMMENDED FOR DEVELOPMENT)
+--------------------------------------------------------------------------------
+
+STEP 1: OPEN PROJECT IN VS CODE
+1. Open VS Code.
+2. Go to File -> Open Folder...
+3. Select the folder:
+   C:\Users\hp\.gemini\antigravity\scratch\ai-bi-copilot
+
+STEP 2: SETUP & RUN THE BACKEND (FASTAPI)
+1. Open a new Terminal in VS Code (Ctrl + ~ or Terminal -> New Terminal).
+2. Create and activate Python virtual environment:
+   python -m venv venv
+   - On Windows PowerShell:
+     .\venv\Scripts\Activate.ps1
+   - On Command Prompt (cmd):
+     venv\Scripts\activate.bat
+   - On Linux/macOS Bash:
+     source venv/bin/activate
+
+3. Install backend dependencies:
+   pip install -r backend/requirements.txt
+
+4. Generate the multi-table BI database (SaaS & E-Commerce dataset):
+   python database/seed.py
+
+5. Start the FastAPI backend server:
+   uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
+6. Verify backend is running:
+   - Interactive API Docs: http://localhost:8000/docs
+   - Health Check:          http://localhost:8000/
+
+STEP 3: RUN THE FRONTEND (REACT + VITE)
+1. Open a SECOND Terminal tab in VS Code (click the '+' icon in the terminal panel).
+2. Navigate to the frontend directory:
+   cd frontend
+
+3. Install frontend dependencies (first time only):
+   npm install
+
+4. Start the Vite dev server:
+   npm run dev
+
+5. Open your web browser and navigate to:
+   http://localhost:3000
+
+--------------------------------------------------------------------------------
+METHOD 2: RUNNING WITH DOCKER COMPOSE
+--------------------------------------------------------------------------------
+
+1. Open VS Code Terminal in the root folder (`ai-bi-copilot`).
+2. Run:
+   cd docker
+   docker-compose up --build
+
+3. Access services:
+   - React Dashboard: http://localhost:3000
+   - FastAPI Backend: http://localhost:8000
+
+================================================================================

@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: bi_copilot_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../logs:/app/logs
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: bi_copilot_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
